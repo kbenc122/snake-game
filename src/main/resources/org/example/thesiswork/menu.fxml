@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ComboBox?>
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.thesiswork.ui.MenuController"
+           prefWidth="900.0"
+           prefHeight="900.0"
+           style="-fx-background-color: #f3ecec;">
+
+    <VBox spacing="12.0"
+          StackPane.alignment="TOP_LEFT">
+        <StackPane.margin>
+            <Insets top="20.0" left="20.0"/>
+        </StackPane.margin>
+<HBox>
+        <Button fx:id="yellowButton"
+                prefWidth="64.0"
+                prefHeight="64.0"
+                focusTraversable="false"
+                onAction="#selectYellowSkin">
+
+            <graphic>
+                <ImageView fitWidth="50.0"
+                           fitHeight="50.0"
+                           preserveRatio="true">
+                    <Image url="@Images/Yellow_snake/snake_head_right.png"/>
+                </ImageView>
+            </graphic>
+
+        </Button>
+
+    <FontIcon fx:id="yellowCheck"
+              iconLiteral="fas-check"
+              iconSize="16"
+              iconColor="#0db71c"/>
+
+</HBox>
+<HBox>
+        <Button fx:id="blueButton"
+                prefWidth="64"
+                prefHeight="64"
+                focusTraversable="false"
+                onAction="#selectBlueSkin">
+
+            <graphic>
+                <ImageView fitWidth="50"
+                           fitHeight="50"
+                           preserveRatio="true">
+                    <Image url="@Images/Blue_snake/snake_head_right.png"/>
+                </ImageView>
+            </graphic>
+
+        </Button>
+        <FontIcon fx:id="blueCheck"
+                  iconLiteral="fas-check"
+                  iconSize="16"
+                  iconColor="#0db71c"
+                  visible="false"/>
+</HBox>
+
+        <HBox>
+        <Button fx:id="redButton"
+                prefWidth="64"
+                prefHeight="64"
+                focusTraversable="false"
+                onAction="#selectRedSkin">
+            <graphic>
+                <ImageView fitWidth="50"
+                           fitHeight="50"
+                           preserveRatio="true">
+                    <Image url="@Images/Red_snake/snake_head_right.png"/>
+                </ImageView>
+            </graphic>
+
+        </Button>
+        <FontIcon fx:id="redCheck"
+                  iconLiteral="fas-check"
+                  iconSize="16"
+                  iconColor="#0db71c"
+                  visible="false"/>
+
+        </HBox>
+    </VBox>
+
+    <VBox spacing="25"
+          alignment="CENTER"
+          pickOnBounds="false"
+          StackPane.alignment="CENTER">
+
+        <Label fx:id="titleLabel"
+               text="SNAKE"
+               style="
+               -fx-font-size: 72px;
+               -fx-font-weight: bold;
+               -fx-text-fill: #0db71c;
+               -fx-effect: dropshadow(gaussian, black, 12, 0.7, 3, 3);
+           "/>
+
+        <Button fx:id="startButton"
+                prefWidth="70"
+                prefHeight="70"
+                focusTraversable="false"
+                onAction="#showModeSelection"
+                style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+            <graphic>
+                <FontIcon iconLiteral="fas-play"
+                          iconSize="42"
+                          iconColor="af1d1c"/>
+            </graphic>
+        </Button>
+
+        <Button fx:id="randomSettings"
+                text="Randomized"
+                prefWidth="160"
+                prefHeight="48"
+                visible="false"
+                managed="false"
+                focusTraversable="false"
+                onAction="#showRandomSettings"
+                style="-fx-background-color: #958383; -fx-text-fill: #f3ebeb; -fx-background-radius: 15; -fx-cursor: hand;
+                        -fx-border-color: black; -fx-border-width: 2px;-fx-border-radius: 15px">
+
+        </Button>
+
+        <Button fx:id="randomButton"
+                text="Randomized"
+                prefWidth="160"
+                prefHeight="48"
+                visible="false"
+                managed="false"
+                focusTraversable="false"
+                onAction="#startRandomized"
+                style="-fx-background-color: #958383; -fx-text-fill: #f3ebeb; -fx-background-radius: 15; -fx-cursor: hand;
+                        -fx-border-color: black; -fx-border-width: 2px;-fx-border-radius: 15px">
+
+        </Button>
+
+        <Button fx:id="originalButton"
+                text="Original"
+                prefWidth="160"
+                prefHeight="48"
+                visible="false"
+                managed="false"
+                focusTraversable="false"
+                onAction="#startOriginal"
+                style="-fx-background-color: #958383; -fx-text-fill: #f3ebeb; -fx-background-radius: 15; -fx-cursor: hand;
+                        -fx-border-color: black; -fx-border-width: 2px;-fx-border-radius: 15px">
+        </Button>
+
+        <Button fx:id="selectMapButton"
+                text="Maps"
+                prefWidth="160"
+                prefHeight="48"
+                visible="false"
+                managed="false"
+                focusTraversable="false"
+                onAction="#showMapSelector"
+                style="-fx-background-color: #958383; -fx-text-fill: #f3ebeb; -fx-background-radius: 15; -fx-cursor: hand;
+                        -fx-border-color: black; -fx-border-width: 2px;-fx-border-radius: 15px;"/>
+
+        <Button fx:id="map1Button"
+                prefWidth="200"
+                prefHeight="200"
+                visible="false"
+                managed="false"
+                focusTraversable="false"
+                onAction="#startMap1"
+                style="-fx-background-color: transparent; -fx-cursor: hand;
+                 -fx-border-color: black; -fx-border-width: 2px; -fx-padding: 0;">
+            <graphic>
+            <ImageView fitWidth="200"
+                       fitHeight="200">
+                <image>
+                <Image url="@Images/map1Screen.png"/>
+                </image>
+            </ImageView>
+            </graphic>
+
+        </Button>
+
+        <Button fx:id="map2Button"
+                prefWidth="200"
+                prefHeight="200"
+                visible="false"
+                managed="false"
+                focusTraversable="false"
+                onAction="#startMap2"
+                style="-fx-background-color: transparent; -fx-cursor: hand;
+                 -fx-border-color: black; -fx-border-width: 2px; -fx-padding: 0;">
+            <graphic>
+                <ImageView fitWidth="200"
+                           fitHeight="200">
+                    <image>
+                        <Image url="@Images/map2Screen.png"/>
+                    </image>
+                </ImageView>
+            </graphic>
+
+        </Button>
+
+        <Button fx:id="backToMainMenuButton"
+                prefWidth="70"
+                prefHeight="70"
+                visible="false"
+                managed="false"
+                focusTraversable="false"
+                onAction="#showMainMenu"
+                style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+            <graphic>
+                <FontIcon iconLiteral="fas-arrow-left"
+                          iconSize="36"
+                          iconColor="#958383"/>
+            </graphic>
+        </Button>
+        <HBox fx:id="cannonHbox"
+              spacing="15"
+              alignment="CENTER"
+              visible="false"
+              managed="false">
+
+            <Label text="Cannons:"
+                   style="-fx-font-size: 10px;
+                  -fx-text-fill: black;
+                  -fx-font-weight: bold;"/>
+
+            <ComboBox fx:id="cannonBox"
+                      prefWidth="160"/>
+        </HBox>
+
+        <HBox fx:id="obstacleHbox"
+              spacing="15"
+              alignment="CENTER"
+              visible="false"
+              managed="false">
+
+            <Label text="Obstacles:"
+                   style="-fx-font-size: 10px;
+                  -fx-text-fill: black;
+                  -fx-font-weight: bold;"/>
+
+            <ComboBox fx:id="obstacleBox"
+                      prefWidth="160"/>
+        </HBox>
+
+        <Button fx:id="backToModeSelectionButton"
+                prefWidth="70"
+                prefHeight="70"
+                visible="false"
+                managed="false"
+                focusTraversable="false"
+                onAction="#showModeSelection"
+                style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+            <graphic>
+                <FontIcon iconLiteral="fas-arrow-left"
+                          iconSize="36"
+                          iconColor="#958383"/>
+            </graphic>
+        </Button>
+
+
+    </VBox>
+
+</StackPane>
